@@ -32,3 +32,5 @@ data/uploads/
 data/processed/
 *.sqlite3
 *.db
+backend/benchmarks/data/*.pdf
+backend/benchmarks/data/*.pdf
