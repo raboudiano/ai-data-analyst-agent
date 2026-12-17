@@ -3,12 +3,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.uploads import router as uploads_router
 from app.api.rag import router as rag_router
+from app.api.agent import router as agent_router
 from app.config import settings
 
 app = FastAPI(
     title=settings.app_name,
     description="AI data analysis with ingestion, RAG, Gemini, Qdrant, tools and MCP.",
-    version="0.3.0",
+    version="0.4.0",
 )
 origins = [x.strip() for x in settings.cors_origins.split(",") if x.strip()]
 app.add_middleware(
@@ -20,6 +21,7 @@ app.add_middleware(
 )
 app.include_router(uploads_router)
 app.include_router(rag_router)
+app.include_router(agent_router)
 
 @app.get("/", tags=["system"])
 def root():

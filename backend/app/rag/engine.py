@@ -2,23 +2,22 @@
 from __future__ import annotations
 import time
 import re
-from langchain_groq import ChatGroq
 from typing import Any
 
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qmodels
 
 from app.config import settings
+from app.llm import get_chat_model
+from app.rag.hybrid import bm25_rank, rrf_fuse
 from app.ingestion.service import get_upload, get_text
 
 
 class RAGConfigurationError(RuntimeError):
-
-
     """Raised when RAG credentials or vector database configuration is missing."""
 
 
@@ -163,6 +162,49 @@ def index_file(file_id: str) -> dict[str, Any]:
     }
 
 
+def _doc_key(document: Document) -> str:
+    meta = document.metadata
+    return f"{meta.get('file_id')}:{meta.get('chunk_index')}"
+
+
+def merge_hybrid(
+    query: str,
+    dense: list[tuple[Document, float]],
+    corpus: list[Document],
+    top_k: int,
+) -> list[tuple[Document, float]]:
+    """Fuse the dense ranking with a BM25 ranking over `corpus` using RRF."""
+    by_key = {_doc_key(d): d for d, _ in dense}
+    by_key.update({_doc_key(d): d for d in corpus})
+    dense_ranking = [_doc_key(d) for d, _ in dense]
+    bm25_ranking = bm25_rank(query, {_doc_key(d): d.page_content for d in corpus})
+    fused = rrf_fuse([dense_ranking, bm25_ranking])
+    best = sorted(fused, key=fused.get, reverse=True)[:top_k]
+    return [(by_key[key], fused[key]) for key in best]
+
+
+def _load_corpus(client: QdrantClient, search_filter) -> list[Document]:
+    """Read the stored chunks (text + metadata) so BM25 can score them."""
+    corpus: list[Document] = []
+    offset = None
+    while True:
+        points, offset = client.scroll(
+            collection_name=settings.qdrant_collection,
+            scroll_filter=search_filter,
+            limit=256,
+            offset=offset,
+            with_payload=True,
+            with_vectors=False,
+        )
+        for point in points:
+            payload = point.payload or {}
+            text = payload.get("page_content", "")
+            if text:
+                corpus.append(Document(page_content=text, metadata=payload.get("metadata", {})))
+        if offset is None:
+            return corpus
+
+
 def retrieve(query: str, file_id: str | None = None, top_k: int | None = None):
     if not query.strip():
         raise ValueError("Question cannot be empty.")
@@ -181,11 +223,20 @@ def retrieve(query: str, file_id: str | None = None, top_k: int | None = None):
             ]
         )
 
-    return store.similarity_search_with_score(
-        query,
-        k=top_k or settings.retrieval_top_k,
-        filter=search_filter,
+    k = top_k or settings.retrieval_top_k
+    if not settings.hybrid_search:
+        return store.similarity_search_with_score(query, k=k, filter=search_filter)
+
+    dense = store.similarity_search_with_score(
+        query, k=max(settings.hybrid_dense_k, k), filter=search_filter
     )
+    try:
+        corpus = _load_corpus(store.client, search_filter)
+    except Exception as exc:  # keep answering with dense results only
+        print(f"[RAG] BM25 corpus unavailable, using dense only: {exc}")
+        return dense[:k]
+    return merge_hybrid(query, dense, corpus, k)
+
 
 def answer_question(
     query: str,
@@ -250,22 +301,14 @@ Return a clear, structured answer. Include citations inline."""
 
     _require_settings()
 
-    llm = ChatGroq(
-     model="openai/gpt-oss-120b",
-     api_key=settings.groq_api_key,
-     temperature=0,
-     timeout=60,
-     max_retries=1,
- )
-
- 
-   print("[RAG] Sending prompt to Gemini...")
+    llm = get_chat_model()
+    print("[RAG] Sending prompt to the chat model...")
     generation_start = time.perf_counter()
 
     response = llm.invoke(prompt)
 
     print(
-        f"[RAG] Gemini generation finished in "
+        f"[RAG] Generation finished in "
         f"{time.perf_counter() - generation_start:.2f}s"
     )
 

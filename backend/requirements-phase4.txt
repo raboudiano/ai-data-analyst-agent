@@ -1,0 +1,4 @@
+# Phase 4: agent (LangGraph) + Groq chat model, as in the course labs.
+langgraph>=0.2
+langchain>=0.3
+langchain-groq>=0.2
