@@ -1,0 +1,202 @@
+[
+  {
+    "question_id": "Q001",
+    "document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "question": "Which sustainability certifications does Duni Group hold, and what risks could lead to losing them?",
+    "relevant_chunk_ids": [
+      "780007cede41bc8c"
+    ]
+  },
+  {
+    "question_id": "Q002",
+    "document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "question": "What were Duni Group's operating income and operating margin in 2022?",
+    "relevant_chunk_ids": [
+      "01e0ddaa514e37f2"
+    ]
+  },
+  {
+    "question_id": "Q003",
+    "document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "question": "What resource-use and production challenges does Duni Group associate with Sustainable Development Goal 12?",
+    "relevant_chunk_ids": [
+      "b9f008fbe60873d1"
+    ]
+  },
+  {
+    "question_id": "Q004",
+    "document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "question": "What impact did the war in Ukraine and the rise in inflation have on Duni Group's operating environment, and what did the company do about its Russian operation?",
+    "relevant_chunk_ids": [
+      "2c12535acf1a96db"
+    ]
+  },
+  {
+    "question_id": "Q005",
+    "document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "question": "What dividend payments did Duni Group's Board propose for 2023, and on which record dates?",
+    "relevant_chunk_ids": [
+      "0623130c255b858a"
+    ]
+  },
+  {
+    "question_id": "Q006",
+    "document": "e7f655f43bc2abf6216519187d9fc907e9224937.pdf",
+    "question": "What competitive advantages might RumbleOn's competitors have, and how could that affect demand for its products and services?",
+    "relevant_chunk_ids": [
+      "2cef40ab0be09ec7"
+    ]
+  },
+  {
+    "question_id": "Q007",
+    "document": "e7f655f43bc2abf6216519187d9fc907e9224937.pdf",
+    "question": "What customer-facing brand did RumbleOn begin rolling out across its retail locations in 2022?",
+    "relevant_chunk_ids": [
+      "15c66d6f0557cebc"
+    ]
+  },
+  {
+    "question_id": "Q008",
+    "document": "e7f655f43bc2abf6216519187d9fc907e9224937.pdf",
+    "question": "According to RumbleOn, what makes a desirable location for its powersports vehicles and fulfillment centers?",
+    "relevant_chunk_ids": [
+      "9825f2b230a8ba78"
+    ]
+  },
+  {
+    "question_id": "Q009",
+    "document": "e7f655f43bc2abf6216519187d9fc907e9224937.pdf",
+    "question": "What risks does RumbleOn identify if personal information and other data are not adequately protected?",
+    "relevant_chunk_ids": [
+      "de8597c5e430ef4b"
+    ]
+  },
+  {
+    "question_id": "Q010",
+    "document": "e7f655f43bc2abf6216519187d9fc907e9224937.pdf",
+    "question": "When would RumbleOn consider its material weaknesses in internal control over financial reporting remediated?",
+    "relevant_chunk_ids": [
+      "71ae7020a1f54d8d"
+    ]
+  },
+  {
+    "question_id": "Q011",
+    "document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "question": "Which types of companies does Ziff Davis identify as competitors in the digital media market?",
+    "relevant_chunk_ids": [
+      "e7e31026d0cf5477"
+    ]
+  },
+  {
+    "question_id": "Q012",
+    "document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "question": "For which revenue streams does Ziff Davis recognize revenue on a gross basis, and when does it recognize advertising-network revenue on a net basis?",
+    "relevant_chunk_ids": [
+      "9340a93d3c21d499"
+    ]
+  },
+  {
+    "question_id": "Q013",
+    "document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "question": "What were the principal amount, coupon rate, and maturity date of Ziff Davis's 1.75% Convertible Notes?",
+    "relevant_chunk_ids": [
+      "615b445279d36399"
+    ]
+  },
+  {
+    "question_id": "Q014",
+    "document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "question": "What discount rate and conversion-time range were used in valuing Ziff Davis's corporate debt securities at December 31, 2022?",
+    "relevant_chunk_ids": [
+      "f68d77c6797a7840"
+    ]
+  },
+  {
+    "question_id": "Q015",
+    "document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "question": "Did Ziff Davis use derivative financial instruments for hedging, speculative, or trading purposes at the time described in the report?",
+    "relevant_chunk_ids": [
+      "c9b7af1da71d0d4d"
+    ]
+  },
+  {
+    "question_id": "Q016",
+    "document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "question": "How does CoreCard recognize software-contract costs and the direct costs of services?",
+    "relevant_chunk_ids": [
+      "7cff1ede7b0eb5cd"
+    ]
+  },
+  {
+    "question_id": "Q017",
+    "document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "question": "What was the amount and nature of CoreCard's 2021 investment in a privately held company?",
+    "relevant_chunk_ids": [
+      "56147bbff5022789"
+    ]
+  },
+  {
+    "question_id": "Q018",
+    "document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "question": "How does CoreCard describe its approach to capital allocation and its long-term relationship with customers?",
+    "relevant_chunk_ids": [
+      "546121a02febcfb5"
+    ]
+  },
+  {
+    "question_id": "Q019",
+    "document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "question": "What types of customer payments make up CoreCard's deferred revenue?",
+    "relevant_chunk_ids": [
+      "ccc2be3a8a9d91f7"
+    ]
+  },
+  {
+    "question_id": "Q020",
+    "document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "question": "How much of CoreCard's share-repurchase authorization remained available at December 31, 2022?",
+    "relevant_chunk_ids": [
+      "e31038db35ad5328"
+    ]
+  },
+  {
+    "question_id": "Q021",
+    "document": "f6a1077a46cb36761604f8f4840698e22837f5f7.pdf",
+    "question": "Were dividends declared or paid during Aeeris's 2021 financial year, and what were its basic and diluted earnings per share for FY2022?",
+    "relevant_chunk_ids": [
+      "f6d6c4a8a1bf5490"
+    ]
+  },
+  {
+    "question_id": "Q022",
+    "document": "f6a1077a46cb36761604f8f4840698e22837f5f7.pdf",
+    "question": "Under what conditions does Aeeris capitalize IT development costs rather than expense them as incurred?",
+    "relevant_chunk_ids": [
+      "86852a52db5dbabf"
+    ]
+  },
+  {
+    "question_id": "Q023",
+    "document": "f6a1077a46cb36761604f8f4840698e22837f5f7.pdf",
+    "question": "What were Aeeris's accumulated losses and total equity at June 30, 2022?",
+    "relevant_chunk_ids": [
+      "7eb9f1d74c541d37"
+    ]
+  },
+  {
+    "question_id": "Q024",
+    "document": "f6a1077a46cb36761604f8f4840698e22837f5f7.pdf",
+    "question": "What were Aeeris's total other expenses in FY2022, and which expense categories are listed in the report?",
+    "relevant_chunk_ids": [
+      "40d66e3413dba6d4"
+    ]
+  },
+  {
+    "question_id": "Q025",
+    "document": "f6a1077a46cb36761604f8f4840698e22837f5f7.pdf",
+    "question": "What business and geographical segment does Aeeris operate in, and what were its FY2022 total revenue and segment result?",
+    "relevant_chunk_ids": [
+      "3df0e089ab0a9d3a"
+    ]
+  }
+]
