@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Chat from "./Chat";
 
 type RecordItem = {
   file_id: string; filename: string; file_type: string; size_bytes: number; uploaded_at: string;
@@ -38,15 +39,24 @@ export default function Home() {
     } catch (err) { setMessage(err instanceof Error ? err.message : "Upload failed."); }
     finally { setBusy(false); e.target.value = ""; }
   }
+  async function indexFile(id: string) {
+    setMessage("Indexing for document search…");
+    try {
+      const r = await fetch(`${API}/api/v1/rag/index/${id}`, { method: "POST" });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.detail ?? "Indexing failed.");
+      setMessage(`Indexed ${data.chunks_indexed} chunks from ${data.filename}.`);
+    } catch (err) { setMessage(err instanceof Error ? err.message : "Indexing failed."); }
+  }
   async function remove(id: string) {
     const r = await fetch(`${API}/api/v1/uploads/${id}`, { method: "DELETE" });
     if (r.ok) { setItems(old => old.filter(x => x.file_id !== id)); if (selected?.file_id === id) setSelected(null); setMessage("File deleted."); }
     else setMessage("Could not delete file.");
   }
   return <main className="shell">
-    <nav className="nav"><div className="brand"><span className="brand-mark">A</span> Analyst Agent</div><span className="status">● Phase 2 · Data ingestion</span></nav>
+    <nav className="nav"><div className="brand"><span className="brand-mark">A</span> Analyst Agent</div><span className="status">● Agent ready</span></nav>
     <section className="hero"><p className="eyebrow">DATA WORKSPACE</p><h1>Bring your data.<br/><span>Find the insight.</span></h1>
-      <p className="intro">Upload CSV, Excel, or PDF files. The pipeline validates each file, extracts content, and prepares metadata for AI analysis.</p>
+      <p className="intro">Upload a CSV, Excel or PDF file, click it to select it, then ask questions in plain language. The agent uses safe tools to compute answers and cites PDF sources.</p>
       <label className="upload-button">{busy ? "Processing…" : "+ Upload a file"}<input type="file" accept=".csv,.xlsx,.xls,.pdf" onChange={upload} disabled={busy}/></label>
       <p className="hint">CSV · XLSX · XLS · PDF · Maximum 20 MB</p>{message && <p className="message" role="status">{message}</p>}
     </section>
@@ -54,9 +64,10 @@ export default function Home() {
       {items.length === 0 ? <div className="empty">No files yet. Upload a dataset or PDF to begin.</div> :
       <div className="file-list">{items.map(x => <article className="file-row" key={x.file_id}>
         <button className="file-info" onClick={() => setSelected(x)}><span className="file-icon">{x.file_type === "pdf" ? "PDF" : "DATA"}</span><span><strong>{x.filename}</strong><small>{size(x.size_bytes)} · {new Date(x.uploaded_at).toLocaleString()}</small></span></button>
-        <button className="delete" onClick={() => void remove(x.file_id)}>Delete</button>
+        <span className="row-actions"><button className="delete" onClick={() => void indexFile(x.file_id)}>Index for search</button><button className="delete" onClick={() => void remove(x.file_id)}>Delete</button></span>
       </article>)}</div>}
     </section>
+    <Chat fileId={selected?.file_id ?? null} fileName={selected?.filename ?? null} fileType={selected?.file_type ?? null} />
     {selected && <section className="panel"><div className="section-heading"><div><p className="eyebrow">FILE PROFILE</p><h2>{selected.filename}</h2></div><button className="delete" onClick={() => setSelected(null)}>Close</button></div>
       {selected.file_type === "tabular" ? <>
         <div className="stats"><div><small>Rows</small><strong>{selected.content_metadata.row_count}</strong></div><div><small>Columns</small><strong>{selected.content_metadata.column_count}</strong></div><div><small>Sheets</small><strong>{selected.content_metadata.sheet_names?.length ?? 1}</strong></div></div>
@@ -64,6 +75,6 @@ export default function Home() {
         <h3>Preview — first 10 rows</h3><div className="table-wrap"><table><thead><tr>{Object.keys(selected.content_metadata.preview?.[0] ?? {}).map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{selected.content_metadata.preview?.map((row,i) => <tr key={i}>{Object.values(row).map((v,j) => <td key={j}>{String(v ?? "—")}</td>)}</tr>)}</tbody></table></div>
       </> : <div className="stats"><div><small>Pages</small><strong>{selected.content_metadata.page_count}</strong></div><div><small>Pages with text</small><strong>{selected.content_metadata.pages_with_text}</strong></div><div><small>Characters</small><strong>{selected.content_metadata.text_character_count}</strong></div></div>}
     </section>}
-    <footer><span>AI Data Analyst Agent</span><span>FastAPI · Pandas · PyMuPDF · Next.js</span></footer>
+    <footer><span>AI Data Analyst Agent</span><span>FastAPI · LangGraph · Qdrant · Pandas · Next.js</span></footer>
   </main>;
 }
